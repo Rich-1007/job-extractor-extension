@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "V21 Job Extractor Workspace",
+  "version": "21.0",
+  "description": "Stable scraper with LinkedIn Auto-Scroll, unlimited storage, and AI-ready exports.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "unlimitedStorage",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "https://www.linkedin.com/*",
+    "https://in.indeed.com/*",
+    "https://www.indeed.com/*",
+    "https://www.naukri.com/*",
+    "https://www.foundit.in/*",
+    "https://internshala.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.linkedin.com/*",
+        "https://in.indeed.com/*",
+        "https://www.indeed.com/*",
+        "https://www.naukri.com/*",
+        "https://www.foundit.in/*",
+        "https://internshala.com/*"
+      ],
+      "js": [
+        "pipelines/internshalaPipeline.js",
+        "pipelines/founditPipeline.js",
+        "pipelines/naukriPipeline.js",
+        "pipelines/indeedPipeline.js",
+        "pipelines/linkedinPipeline.js",
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
