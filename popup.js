@@ -176,6 +176,8 @@ function generateAIFormattedText(jobsArray) {
 `* If the relevant URL: immediately preceding Raw Copied Job Details: is unavailable, return "" for "applyLink" according to the existing missing-data rule.\n\n` +
 `Do not change any other field, filtering rule, scoring logic, duplicate-detection logic, or output structure.\n` +
 
+    `---\n\n` +
+
     `## SECTION B — FRESHER VIABILITY VERDICT (Prompt 2)\n` +
     `## Populates the "Relevant Experience" field\n\n` +
 
