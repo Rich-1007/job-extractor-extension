@@ -162,6 +162,20 @@ function generateAIFormattedText(jobsArray) {
 
     `---\n\n` +
 
+    `### AUTHORITATIVE applyLink EXTRACTION RULE\n\n` +
+`For every JOB ENTRY in the Raw Job Data, identify the exact text:\n\n` +
+`Raw Copied Job Details:\n\n` +
+`Within that same JOB ENTRY, locate the URL: that appears immediately before Raw Copied Job Details:. The URL associated with this exact URL: is the primary and authoritative URL for that job entry.\n\n` +
+`For every qualifying job:\n\n` +
+`* Extract the URL from the URL: immediately preceding Raw Copied Job Details: within the same JOB ENTRY.\n` +
+`* Use that extracted URL as the value of the "applyLink" field.\n` +
+`* This rule overrides any conflicting or less-specific applyLink extraction instruction elsewhere in the MAIN PROMPT.\n` +
+`* Do not search inside Raw Copied Job Details: or the copied job description for another URL.\n` +
+`* Do not use an application URL, company URL, LinkedIn profile URL, or any other URL found elsewhere in the job details.\n` +
+`* The URL must belong to the same JOB ENTRY. Never use a URL from a neighboring job entry.\n` +
+`* If the relevant URL: immediately preceding Raw Copied Job Details: is unavailable, return "" for "applyLink" according to the existing missing-data rule.\n\n` +
+`Do not change any other field, filtering rule, scoring logic, duplicate-detection logic, or output structure.\n` +
+
     `## SECTION B — FRESHER VIABILITY VERDICT (Prompt 2)\n` +
     `## Populates the "Relevant Experience" field\n\n` +
 
