@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "V21 Job Extractor Workspace",
-  "version": "21.0",
+  "name": "V22 Job Extractor Workspace",
+  "version": "22.0",
   "description": "Stable scraper with LinkedIn Auto-Scroll, unlimited storage, and AI-ready exports.",
   "permissions": [
     "activeTab",
