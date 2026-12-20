@@ -128,7 +128,8 @@ function generateAIFormattedText(jobsArray) {
     `* Location: India only (exclude overseas, non-Indian locations, global-only remote roles, and clearly non-Indian jobs)\n` +
     `* If the Job Description contains any mandatory requirement, qualification, technology, certification, skill, tool, or responsibility, make sure its most relevant keyword is included in the topSkills field. The topSkills list should prioritize mandatory and explicitly required skills before optional or preferred skills whenever possible.\n` +
     `* Duplicates: Intelligently detect and remove duplicate job postings, even if wording differs or they originate from different platforms\n` +
-    `* For each qualifying job, extract and return structured data in the following JSON format:\n\n` +
+    `* Contact-Based Application Filter: Filter out and exclude any job opening whose raw data contains an @gmail.com email address or a mobile/WhatsApp number provided for applying.\n` +
+    `* For each qualifying job, extract and return structured data in the following JSON format:\n\n` +  
 
     `{\n` +
     `  "jobTitle": "",\n` +
