@@ -129,12 +129,16 @@ function generateAIFormattedText(jobsArray) {
     `* If the Job Description contains any mandatory requirement, qualification, technology, certification, skill, tool, or responsibility, make sure its most relevant keyword is included in the topSkills field. The topSkills list should prioritize mandatory and explicitly required skills before optional or preferred skills whenever possible.\n` +
     `* Duplicates: Intelligently detect and remove duplicate job postings, even if wording differs or they originate from different platforms\n` +
     `* Contact-Based Application Filter: Filter out and exclude any job opening whose raw data contains an @gmail.com email address or a mobile/WhatsApp number provided for applying.\n` +
+    `* SAP Role Classification: Classify each job strictly by responsibilities, daily tasks, skills, and experience (not just job title) into one of:\n` +
+    `  1. SAP End-User (routine screens, POs, GRNs, payments, manual entry; no config/tickets/design)\n` +
+    `  2. SAP Analyst / Master Data (live support, tickets/EDI/IDoc variances, master data, reports/dashboards; no vendor negotiation or major builds)\n` +
+    `  3. SAP Consultant (Functional) (config, workflows, tax/approval rules, requirements, testing/go-live)\n` +
+    `  If none clearly apply, keep the company name without a suffix.\n` +
     `* For each qualifying job, extract and return structured data in the following JSON format:\n\n` +  
 
     `{\n` +
     `  "jobTitle": "",\n` +
-    `  "company": "",\n` +
-    `  "postedBy": "",\n` +
+    `  "company": "<Company Name> - <SAP Role if applicable>",\n` +    `  "postedBy": "",\n` +
     `  "experience": "",\n` +
     `  "location": "",\n` +
     `  "topSkills": [],\n` +
@@ -159,6 +163,7 @@ function generateAIFormattedText(jobsArray) {
     `* The response MUST start with [ and end with ]\n` +
     `* Output MUST be valid JSON that can be parsed directly using JSON.parse()\n\n` +
     `* The "applyLink" field is available as the URL for every job entry.\n\n` +
+    `* Format "company" as "Company Name - SAP Role" (example: "Acme Corp - SAP End-User"). If no role fits, write only the company name.\n` +
 
 
     `---\n\n` +
